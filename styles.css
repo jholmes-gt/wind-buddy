@@ -2296,3 +2296,17 @@ h4 {
   outline: 2px solid var(--gradientTopColor, #075c91);
   outline-offset: 2px;
 }
+
+
+td.prism-ball-image-cell {
+  text-align: center;
+  padding: 8px 0;
+}
+
+.prism-ball-image {
+  display: block;
+  margin: 0 auto;
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}

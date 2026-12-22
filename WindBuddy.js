@@ -6111,13 +6111,14 @@ export {
 let prismBallData = [];
 
 // 2. Paste your published Google Sheet CSV URL here
-const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTJsVQEn1cit2wOtSqbk3KhEaUTOjKcfZEqS1m6iLV2gQqU9f3uCKzj3jdrwAthdg/pub?gid=1972576098&single=true&output=csv";
+const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT2oatpwKzLQyRskE4No1A51PJSFwn4UR8k5W_W9ByJh_XrydM6cx2Egs-NLTnT4ZYOj0nBpwCZFCOr/pub?gid=0&single=true&output=csv"
 
 const prismBallAttributes = [
   ['Power', 'power'],
   ['Side Spin', 'sideSpin'],
   ['Wind Resistance', 'windResistance'],
-  ['Top/Back Spin Boost', 'spinBoost'],
+  ['Top Spin Boost', 'topSpinBoost'],
+  ['Back Spin Boost', 'backSpinBoost'],
   ['Precision Boost', 'precisionBoost'],
   ['OP Needle Speed', 'opNeedle'],
   ['Ball Generation', 'generation']
@@ -6193,6 +6194,24 @@ for (const slot of [1, 2, 3]) {
   let showingAllOptions = false;
   let visibleMatches = [];
 
+  const imageRow = document.createElement('tr');
+  const imageCell = document.createElement('td');
+  imageCell.colSpan = 2;
+  imageCell.className = 'prism-ball-image-cell';
+
+  const ballImage = document.createElement('img');
+  ballImage.className = 'prism-ball-image';
+  ballImage.alt = '';
+  ballImage.hidden = true;
+  ballImage.addEventListener('error', () => {
+    ballImage.hidden = true;
+  });
+
+  imageCell.appendChild(ballImage);
+  imageRow.appendChild(imageCell);
+  statsBody.appendChild(imageRow);
+
+
   for (const [label, key] of prismBallAttributes) {
     const row = document.createElement('tr');
     const heading = document.createElement('th');
@@ -6215,6 +6234,9 @@ for (const slot of [1, 2, 3]) {
   }
 
   function clearStats() {
+    ballImage.hidden = true;
+    ballImage.removeAttribute('src');
+    ballImage.alt = '';
     for (const [, key] of prismBallAttributes) {
       statsBody.querySelector('[data-attribute="' + key + '"]').textContent = '';
     }
@@ -6222,6 +6244,15 @@ for (const slot of [1, 2, 3]) {
 
   function chooseBall(ball) {
     input.value = getPrismBallOptionLabel(ball);
+    if (ball.imageFile) {
+      ballImage.src = String(ball.imageFile).trim();
+      ballImage.alt = ball.name || '';
+      ballImage.hidden = false;
+    } else {
+      ballImage.hidden = true;
+      ballImage.removeAttribute('src');
+      ballImage.alt = '';
+    }
     for (const [, key] of prismBallAttributes) {
       statsBody.querySelector('[data-attribute="' + key + '"]').textContent = formatPrismBallValue(ball[key]);
     }
