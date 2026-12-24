@@ -2310,3 +2310,18 @@ td.prism-ball-image-cell {
   height: 64px;
   object-fit: contain;
 }
+
+.prism-suggestion {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+img.prism-suggestion-icon {
+  width: 24px;
+  height: 24px;
+  max-width: 24px;
+  max-height: 24px;
+  object-fit: contain;
+  flex: 0 0 24px;
+}

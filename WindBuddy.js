@@ -6245,7 +6245,7 @@ for (const slot of [1, 2, 3]) {
   function chooseBall(ball) {
     input.value = getPrismBallOptionLabel(ball);
     if (ball.imageFile) {
-      ballImage.src = String(ball.imageFile).trim();
+      ballImage.src = String(ball.imageFile).trim().replaceAll('\\', '/');
       ballImage.alt = ball.name || '';
       ballImage.hidden = false;
     } else {
@@ -6301,14 +6301,32 @@ for (const slot of [1, 2, 3]) {
       emptyMessage.textContent = 'No matching balls';
       suggestionList.appendChild(emptyMessage);
     } else {
-      visibleMatches.forEach(({ ball, index }, optionIndex) => {
+        visibleMatches.forEach(({ ball, index }, optionIndex) => {
         const option = document.createElement('li');
         option.id = 'prismBallOption' + slot + '-' + optionIndex;
         option.className = 'prism-suggestion';
         option.dataset.ballIndex = String(index);
         option.setAttribute('role', 'option');
         option.setAttribute('aria-selected', 'false');
-        option.textContent = getPrismBallOptionLabel(ball);
+
+        // 1. Create the image element (only if the ball has an image path)
+        if (ball.imageFile) {
+          const img = document.createElement('img');
+          img.src = String(ball.imageFile).trim().replaceAll('\\', '/');
+          img.alt = '';
+          img.className = 'prism-suggestion-icon';
+          img.loading = 'lazy';
+          img.addEventListener('error', () => {
+            img.hidden = true;
+          });
+          option.appendChild(img);
+        }
+
+        // 2. Create a span for the text label
+        const label = document.createElement('span');
+        label.textContent = getPrismBallOptionLabel(ball);
+        option.appendChild(label);
+
         suggestionList.appendChild(option);
       });
     }
@@ -6317,6 +6335,7 @@ for (const slot of [1, 2, 3]) {
     input.setAttribute('aria-expanded', 'true');
     toggleButton.setAttribute('aria-expanded', 'true');
   }
+  
 
   input.addEventListener('input', () => {
     clearStats();
@@ -6374,6 +6393,8 @@ for (const slot of [1, 2, 3]) {
     if (!combo.contains(event.target)) closeSuggestions();
   });
 }
+
+
 function closePrismBallComparer() {
   prismBallPanel.classList.add('hidden');
   prismBallButton.classList.remove('selected');
