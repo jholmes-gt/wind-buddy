@@ -6203,8 +6203,10 @@ for (const slot of [1, 2, 3]) {
   ballImage.className = 'prism-ball-image';
   ballImage.alt = '';
   ballImage.hidden = true;
+  ballImage.src = 'https://www.wind-buddy.com/balls/no_ball_selected.png';
   ballImage.addEventListener('error', () => {
     ballImage.hidden = true;
+    ballImage.src = 'https://www.wind-buddy.com/balls/no_ball_selected.png';
   });
 
   imageCell.appendChild(ballImage);
@@ -6235,7 +6237,7 @@ for (const slot of [1, 2, 3]) {
 
   function clearStats() {
     ballImage.hidden = true;
-    ballImage.removeAttribute('src');
+    ballImage.src = 'https://www.wind-buddy.com/balls/no_ball_selected.png';
     ballImage.alt = '';
     for (const [, key] of prismBallAttributes) {
       statsBody.querySelector('[data-attribute="' + key + '"]').textContent = '';
@@ -6248,9 +6250,10 @@ for (const slot of [1, 2, 3]) {
       ballImage.src = String(ball.imageFile).trim().replaceAll('\\', '/');
       ballImage.alt = ball.name || '';
       ballImage.hidden = false;
+      // console.log("ball.name:", ball.name, "ball.imageFile:", ball.imageFile, "ballImage.src:", ballImage.src);
     } else {
       ballImage.hidden = true;
-      ballImage.removeAttribute('src');
+      ballImage.src = 'https://www.wind-buddy.com/balls/no_ball_selected.png';
       ballImage.alt = '';
     }
     for (const [, key] of prismBallAttributes) {
